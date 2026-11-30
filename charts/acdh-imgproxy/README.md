@@ -60,7 +60,7 @@ helm upgrade imgproxy acdh-imgproxy/acdh-imgproxy \
   --version <version> \
   --namespace imgproxy \
   --reset-then-reuse-values \
-  --atomic \
+  --rollback-on-failure \
   --timeout 10m
 ```
 
