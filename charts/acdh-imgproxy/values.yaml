@@ -46,12 +46,15 @@ imgproxy:
 
 cache:
   fullnameOverride: imgproxy-cache
-  replicas: 2
+  # Traefik can't send a given url to the same replica every time, so each replica would render and store its own
+  # copy. One replica keeps a single cache, at the cost of a short outage whenever its pod restarts.
+  replicas: 1
 
   image:
     repository: nginxinc/nginx-unprivileged
     tag: 1-alpine-otel
-    pullPolicy: IfNotPresent
+    # The tag moves with every nginx release, so pull it again whenever pods are recreated.
+    pullPolicy: Always
 
   config:
     cacheMaxSize: 4g
@@ -112,16 +115,9 @@ origin:
 
 ingress:
   enabled: true
-  className: nginx
+  className: traefik
   annotations:
-    cert-manager.io/cluster-issuer: letsencrypt-prod
-    nginx.ingress.kubernetes.io/proxy-body-size: "0"
-    nginx.ingress.kubernetes.io/proxy-connect-timeout: "3600"
-    nginx.ingress.kubernetes.io/proxy-read-timeout: "3600"
-    nginx.ingress.kubernetes.io/proxy-send-timeout: "3600"
-    # Each cache replica keeps its own cache, so send a given url to the same replica every time instead of making
-    # every replica render it once.
-    nginx.ingress.kubernetes.io/upstream-hash-by: "$request_uri"
+    cert-manager.io/cluster-issuer: acdh-prod
   hosts:
     - imgproxy.example.org
   path: /

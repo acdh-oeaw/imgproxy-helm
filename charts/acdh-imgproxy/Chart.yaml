@@ -2,7 +2,7 @@ apiVersion: v2
 name: acdh-imgproxy
 description: ACDH imgproxy deployment with an Nginx transformation cache
 type: application
-version: 0.3.0
+version: 0.4.0
 appVersion: "4"
 home: https://github.com/acdh-oeaw/imgproxy-helm
 icon: https://cdn.rawgit.com/imgproxy/imgproxy/master/logo.svg
@@ -15,8 +15,14 @@ maintainers:
 annotations:
   artifacthub.io/license: MIT
   artifacthub.io/changes: |
-    - kind: added
-      description: Optionally keep the Nginx cache on persistent volumes (`cache.storage.persistent`)
+    - kind: changed
+      description: Route the public Ingress through Traefik (`ingress.className: traefik`) and drop the ingress-nginx annotations
+    - kind: changed
+      description: Get the Ingress certificate from the `acdh-prod` cluster issuer instead of `letsencrypt-prod`
+    - kind: changed
+      description: Run a single cache replica by default (`cache.replicas: 1`), since Traefik can't route a url to the same replica every time
+    - kind: changed
+      description: Pull the cache image on every pod start, so `1-alpine-otel` stays current
 dependencies:
   - name: imgproxy
     version: 1.1.0
