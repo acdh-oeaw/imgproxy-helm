@@ -24,6 +24,8 @@ annotations:
     - kind: changed
       description: Double the cache to `cache.config.cacheMaxSize: 8g` and `cache.storage.cacheSizeLimit: 10Gi`, so one replica holds as much as two did. With `cache.storage.persistent`, see the README before upgrading
     - kind: changed
+      description: Answer requests without an imgproxy signature (vulnerability scanners) with 404 in the cache instead of passing them to imgproxy and caching them; `/` still reaches imgproxy's welcome page
+    - kind: changed
       description: Pull the cache image on every pod start, so `1-alpine-otel` stays current
 dependencies:
   - name: imgproxy
