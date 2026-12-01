@@ -22,6 +22,8 @@ annotations:
     - kind: changed
       description: Run a single cache replica by default (`cache.replicas: 1`), since Traefik can't route a url to the same replica every time
     - kind: changed
+      description: Double the cache to `cache.config.cacheMaxSize: 8g` and `cache.storage.cacheSizeLimit: 10Gi`, so one replica holds as much as two did. With `cache.storage.persistent`, see the README before upgrading
+    - kind: changed
       description: Pull the cache image on every pod start, so `1-alpine-otel` stays current
 dependencies:
   - name: imgproxy
